@@ -187,18 +187,6 @@ Unlock Jenkins:
    ```
 3. Paste it in, choose **Install suggested plugins**, and create the first admin user.
 
-**Troubleshooting reference**
-
-| Symptom | Cause | Fix |
-|---|---|---|
-| `Unit jenkins.service could not be found` | `jenkins` package never installed — usually the expired 2023 key | Re-run Step 3 with `jenkins.io-2026.key` |
-| `GPG error` / `NO_PUBKEY` on `apt-get update` | Wrong or expired signing key | Re-download the current key (step above) |
-| `Conflicting values set for option Signed-By` | Old Jenkins repo entry still present | `sudo rm /etc/apt/sources.list.d/jenkins.list` + old keyring, then redo the key/repo step |
-| `Unable to locate package openjdk-21-jre-headless` | Ubuntu version older than 22.04 | Use Ubuntu 22.04/24.04+ |
-| `$'\r': command not found` when running the script | Script was pasted from Windows and has CRLF line endings | `sed -i 's/\r$//' install-jenkins.sh` then re-run |
-| `Could not get lock /var/lib/dpkg/lock` | Ubuntu's automatic unattended-upgrade is running on a fresh instance | Wait ~1 minute and retry |
-| Browser can't reach port 8080 | Security group missing the rule | Add inbound TCP 8080 (see Step 1) |
-
 Useful Jenkins service commands:
 
 ```bash
