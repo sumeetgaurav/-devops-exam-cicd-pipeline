@@ -77,6 +77,25 @@
             letter-spacing: 1px;
         }
 
+        .location-widget {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0 auto 2rem;
+            padding: 0.6rem 1.4rem;
+            width: fit-content;
+            border-radius: 50px;
+            color: var(--primary-dark);
+            background: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .location-widget i {
+            color: var(--primary);
+        }
+
         .container {
             flex: 1;
             display: flex;
@@ -396,6 +415,11 @@
             <div class="time-display" id="timeDisplay"></div>
         </div>
 
+        <div class="location-widget" id="locationWidget">
+            <i class="fas fa-location-dot"></i>
+            <span id="locationDisplay">Detecting your location...</span>
+        </div>
+
         <form action="/start" method="POST">
             <div class="input-group">
                 <label for="name">Full Name</label>
@@ -445,6 +469,21 @@
 
         updateDateTime();
         setInterval(updateDateTime, 1000);
+
+        async function showLocation() {
+            const locationDisplay = document.getElementById('locationDisplay');
+            try {
+                const response = await fetch('https://ipapi.co/json/');
+                if (!response.ok) throw new Error('Location lookup failed');
+                const data = await response.json();
+                const parts = [data.city, data.region, data.country_name].filter(Boolean);
+                locationDisplay.textContent = parts.length ? parts.join(', ') : 'Location unavailable';
+            } catch (err) {
+                locationDisplay.textContent = 'Location unavailable';
+            }
+        }
+
+        showLocation();
     </script>
 </body>
 </html>
