@@ -204,10 +204,13 @@
         .input-group {
             width: 100%;
             margin-bottom: 1.8rem;
+        }
+
+        .field-wrap {
             position: relative;
         }
 
-        .input-group i {
+        .field-wrap i {
             position: absolute;
             left: 15px;
             top: 50%;
@@ -242,7 +245,7 @@
             background-color: white;
         }
 
-        input:focus + i, select:focus + i {
+        input:focus ~ i, select:focus ~ i {
             color: var(--primary);
             transform: translateY(-50%) scale(1.1);
         }
@@ -423,25 +426,31 @@
         <form action="/start" method="POST">
             <div class="input-group">
                 <label for="name">Full Name</label>
-                <i class="fas fa-user"></i>
-                <input type="text" id="name" name="name" placeholder="Sumeet Gaurav" required>
+                <div class="field-wrap">
+                    <input type="text" id="name" name="name" placeholder="Sumeet Gaurav" required>
+                    <i class="fas fa-user"></i>
+                </div>
             </div>
 
             <div class="input-group">
                 <label for="gender">Gender</label>
-                <i class="fas fa-venus-mars"></i>
-                <select id="gender" name="gender" required>
-                    <option value="">Select Gender</option>
-                    <option>Male</option>
-                    <option>Female</option>
-                    <option>Prefer not to say</option>
-                </select>
+                <div class="field-wrap">
+                    <select id="gender" name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Prefer not to say</option>
+                    </select>
+                    <i class="fas fa-venus-mars"></i>
+                </div>
             </div>
 
             <div class="input-group">
                 <label for="email">Email Address</label>
-                <i class="fas fa-envelope"></i>
-                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                <div class="field-wrap">
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    <i class="fas fa-envelope"></i>
+                </div>
             </div>
 
             <button type="submit" class="next-btn">
