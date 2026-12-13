@@ -41,7 +41,6 @@ pipeline {
             }
         }
 
-        // Added Docker Scout Image Analysis
         stage('Docker Scout Image Analysis') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'docker', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
@@ -58,7 +57,7 @@ pipeline {
 
         stage('Deploy with Docker Compose') {
             steps {
-                sh '''/exit
+                sh '''
                 # Clean up any existing containers
                 docker compose down --remove-orphans || true
                 
@@ -96,7 +95,6 @@ pipeline {
         success {
             echo '🚀 Deployment successful!'
             sh 'docker compose ps'
-            archiveArtifacts artifacts: 'trivy-fs-report.html', allowEmptyArchive: true
         }
         failure {
             echo '❗ Pipeline failed. Check logs above.'
