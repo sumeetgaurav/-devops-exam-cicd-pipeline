@@ -39,12 +39,42 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: var(--bg);
+            background: linear-gradient(135deg, #eef2ff, #f8fafc 45%, #e0e7ff);
+            background-size: 200% 200%;
+            animation: gradientFlow 12s ease infinite;
             color: var(--text);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             line-height: 1.6;
+        }
+
+        .datetime-widget {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            margin: 0 auto 2rem;
+            padding: 0.9rem 2.2rem;
+            width: fit-content;
+            border-radius: 50px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .datetime-widget .date-display {
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+        }
+
+        .datetime-widget .time-display {
+            font-size: 1.6rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 1px;
         }
 
         .container {
@@ -360,12 +390,17 @@
                 </div>
             </div>
         </div>
-        
+
+        <div class="datetime-widget" id="datetimeWidget">
+            <div class="date-display" id="dateDisplay"></div>
+            <div class="time-display" id="timeDisplay"></div>
+        </div>
+
         <form action="/start" method="POST">
             <div class="input-group">
                 <label for="name">Full Name</label>
                 <i class="fas fa-user"></i>
-                <input type="text" id="name" name="name" placeholder="Kastro Kiran V" required>
+                <input type="text" id="name" name="name" placeholder="Sumeet Gaurav" required>
             </div>
 
             <div class="input-group">
@@ -395,5 +430,21 @@
             <span>Developed by KASTRO</span>
         </div>
     </div>
+
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('dateDisplay').textContent = now.toLocaleDateString(undefined, dateOptions);
+
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('timeDisplay').textContent = `${hh}:${mm}:${ss}`;
+        }
+
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+    </script>
 </body>
 </html>
